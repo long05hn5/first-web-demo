@@ -18,16 +18,6 @@
             <tr>
                 <td><input type="text" name="key"></td>
                 <td><button type="submit">Tìm kiếm</button></td>
-                <td><button type="submit" name="Q1">Tìm khách hàng ở Q1</button></td>
-                <td> <button type="submit" name="ageReduce">Sắp xếp theo tuổi giảm dần</button></td>
-                <td><button type="submit" name="likeNguyen">Tìm kiếm những khách hàng có họ Nguyễn</button></td>
-                <td> <button type="submit" name="ageBetween">Tìm kiếm những khách hàng có độ tuổi 20 đến 25</button></td>
-                <td><button type="submit" name="findEmail">Tìm kiếm những khách hàng có Email là @example.com</button></td></tr>
-            <br>
-            <tr>
-                <td><input type="text" value="${value}" readonly></td>
-                <td><button type="submit" name="count">Đếm tổng khách hàng</button></td>
-                <td><button type="submit" name="avg">Tính độ tuổi trung bình</button></td>
             </tr>
         </form>
         <table border="1">
@@ -39,10 +29,11 @@
                     <th>Age</th>
                     <th>Address</th>
                     <th>Phone Number</th>
-                    <th>Email</th>            
+                    <th>Email</th>   
+                    <th>Role</th>
+                    <th>Hoạt động</th>
                 </tr>
             </thead>
-
             <tbody>
                 <c:forEach items ="${listAcc}" var="item">
                     <tr>
@@ -53,6 +44,8 @@
                         <td>${item.address}</td>
                         <td>${item.phoneNumber}</td>
                         <td>${item.email}</td>
+                        <td>${item.role}</td>
+                        <td>${item.status}</td>
                     </tr>
                 </c:forEach>
             </tbody>

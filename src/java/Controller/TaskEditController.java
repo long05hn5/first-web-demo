@@ -4,10 +4,10 @@
  */
 package Controller;
 
+import DAO.AccountDAO;
 import DAO.TaskDAO;
 import Entity.Account;
 import Entity.Task;
-import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -15,6 +15,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 /**
  *
@@ -60,14 +61,27 @@ public class TaskEditController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        String id = request.getParameter("id");
-        Task task = new TaskDAO().getTaskById(Integer.parseInt(id));
-        if(task == null){
-            response.sendRedirect("task");
-            return;
+        Account acc = (Account) request.getSession().getAttribute("acc");
+
+        if (acc == null) {
+            response.sendRedirect("login.jsp");
+        } else {
+            String id = request.getParameter("id");
+            TaskDAO dao = new TaskDAO();
+            Task task = dao.getTaskById(Integer.parseInt(id));
+
+            if (task == null) {
+                response.sendRedirect("task");
+                return;
+            }
+            
+            AccountDAO accDao = new AccountDAO();
+            request.setAttribute("task", task);
+            request.setAttribute("subtasks", dao.getSubtasksByParentId(Integer.parseInt(id)));
+            request.setAttribute("listStatus", dao.getAllStatus());
+            request.setAttribute("listAccount", dao.getAllAccounts());
+            request.getRequestDispatcher("createTask.jsp").forward(request, response);
         }
-        request.setAttribute("task", task);
-        request.getRequestDispatcher("editTask.jsp").forward(request, response);
     }
 
     /**
@@ -81,28 +95,54 @@ public class TaskEditController extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        String id = request.getParameter("id");
-        String progress = request.getParameter("progress");
-        String updateBy = request.getParameter("updateBy");
-        String updateAt = request.getParameter("updateAt");
-        Timestamp date = new Timestamp(System.currentTimeMillis());
-        String mess = null;
+        Account acc = (Account) request.getSession().getAttribute("acc");
+        if (acc == null) {
+            response.sendRedirect("login.jsp");
+            return;
+        }
+
+        int id = Integer.parseInt(request.getParameter("id"));
+        String title = request.getParameter("title");
+        String description = request.getParameter("description");
+        int priority = Integer.parseInt(request.getParameter("priority"));
+        String actionType = request.getParameter("actionType");
+        int assignId = Integer.parseInt(request.getParameter("assignId"));
+        int status;
+        if ("draft".equals(actionType)) {
+            status = 1;
+        } else {
+            status = Integer.parseInt(request.getParameter("status"));
+        }
+        Timestamp deadline = Timestamp.valueOf(LocalDateTime.parse(request.getParameter("deadline")));
+
+        String[] subTask = request.getParameterValues("subId");
         TaskDAO dao = new TaskDAO();
- 
-        Account acc = (Account)request.getSession().getAttribute("acc");
-        int userId = acc.getId();
-        
-        Task task = new Task(Integer.parseInt(id), Float.parseFloat(progress), acc.getId(), date);
-        boolean updateTask = dao.updateTask(task);
-        if(updateTask){
-            mess = "Update succesfull";          
-        }else{
-            mess = "Update failed";
-        }   
-        request.setAttribute("mess", mess);
-        request.setAttribute("task", dao.getTaskById(Integer.parseInt(id)));
-        RequestDispatcher rd = request.getRequestDispatcher("editTask.jsp");
-        rd.forward(request, response);
+        if (subTask != null) {
+
+            for (String sub : subTask) {
+                int subId = Integer.parseInt(sub);
+                String subStatus = request.getParameter(sub);
+                if ("checked".equals(subStatus) || "3".equals(subStatus)) {
+                    dao.updateSubStatus(id, subId);
+                } else {
+                    dao.updateSubStatusDefault(id, subId);
+                }
+            }
+        }
+        float progress = (float) dao.caculateSubTask(id);
+        Task task = new Task(id, priority, title, description, progress, assignId, acc.getId(), status, deadline);
+        dao.updateTask(task);
+        if (dao.isParentTask(id)) {
+            dao.updateStatusDone(id);
+            dao.updateStatusInprogress(id);
+        }
+//  kiem tra bang cach lay du lieu tu dba so sanh tu para trong form, neu khac thi goi dao, khong thi return deafault
+        //Kiem tra task dang thuc hien co phai la task cha hay khong.
+        //Kiem tra % hoan thanh cua task con neu = 100 thi update status = 3 goi dao neu khac thi set = 2
+        //
+
+        response.sendRedirect("task");
+
     }
 
     /**

@@ -20,6 +20,14 @@
         <servlet-name>TaskEditController</servlet-name>
         <servlet-class>Controller.TaskEditController</servlet-class>
     </servlet>
+    <servlet>
+        <servlet-name>CreateTaskServlet</servlet-name>
+        <servlet-class>Controller.CreateTaskServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>DeleteTaskServlet</servlet-name>
+        <servlet-class>Controller.DeleteTaskServlet</servlet-class>
+    </servlet>
     <servlet-mapping>
         <servlet-name>HelloWorldServlet</servlet-name>
         <url-pattern>/HelloWorldServlet</url-pattern>
@@ -39,5 +47,13 @@
     <servlet-mapping>
         <servlet-name>TaskEditController</servlet-name>
         <url-pattern>/taskedit</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>CreateTaskServlet</servlet-name>
+        <url-pattern>/createTask</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>DeleteTaskServlet</servlet-name>
+        <url-pattern>/deleteTask</url-pattern>
     </servlet-mapping>
 </web-app>

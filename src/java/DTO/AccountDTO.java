@@ -18,8 +18,10 @@ public class AccountDTO {
     private String email;
     private String phoneNumber;
     private String password;
+    private String role;
+    private boolean status;
 
-    public AccountDTO(int id, String account, String name, String age, String address, String email, String phoneNumber,String password) {
+    public AccountDTO(int id, String account, String name, String age, String address, String email, String phoneNumber, String password) {
         this.id = id;
         this.account = account;
         this.name = name;
@@ -30,11 +32,22 @@ public class AccountDTO {
         this.password = password;
     }
 
+    public AccountDTO(int id, String account, String name, String age, String address, String email, String phoneNumber, String password, String role, boolean status) {
+        this.id = id;
+        this.account = account;
+        this.name = name;
+        this.age = age;
+        this.address = address;
+        this.email = email;
+        this.phoneNumber = phoneNumber;
+        this.password = password;
+        this.role = role;
+        this.status = status;
+    }
+
     public String getPassword() {
         return password;
     }
-    
-    
 
     public int getId() {
         return id;
@@ -91,7 +104,21 @@ public class AccountDTO {
     public void setPhoneNumber(String phoneNumber) {
         this.phoneNumber = phoneNumber;
     }
-    
-    
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
+    }
+
+    public boolean isStatus() {
+        return status;
+    }
+
+    public void setStatus(boolean status) {
+        this.status = status;
+    }
 
 }

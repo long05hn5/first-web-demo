@@ -15,7 +15,6 @@ import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 import java.io.PrintWriter;
 
-
 /**
  *
  * @author Admin
@@ -73,17 +72,22 @@ public class LoginServlet extends HttpServlet {
             String result = "";
             RequestDispatcher rd;
             Account acc = dao.loginClothingShop(account, password);
-            if(acc != null){
-                result = "Hello" + acc.getName();
+            try {
+                if (acc != null) {
+                    result = "Hello" + acc.getName();
 //                request.setAttribute("userName", acc.getAccount());
-                session.setAttribute("acc", acc);
-                rd  = request.getRequestDispatcher("account");
-            }else{
-                result = "failed";
-                rd  = request.getRequestDispatcher("login.jsp");
-            }  
-            request.setAttribute("result", result);
-            rd.forward(request, response);
+                    session.setAttribute("acc", acc);
+                    rd = request.getRequestDispatcher("account");
+                } else {
+                    result = "failed";
+                    rd = request.getRequestDispatcher("login.jsp");
+                }
+                System.out.println("siu");
+                request.setAttribute("result", result);
+                rd.forward(request, response);
+            } catch (ServletException | IOException e) {
+                System.out.println("loginServlet" + e.getMessage());
+            }
 
         }
     }

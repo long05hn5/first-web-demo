@@ -68,17 +68,15 @@ public class AccountEditController extends HttpServlet {
         if (session.getAttribute("acc") == null) {
             response.sendRedirect("login.jsp");
         } else {
-            Account acc = dao.getAccountById(Integer.parseInt(id));
-            request.setAttribute("acc", acc);
-            RequestDispatcher rd;
-            if (id == null || id == "") {
-                rd = request.getRequestDispatcher("account");
+            if (id == null || id.trim().isEmpty()) {
+                response.sendRedirect("account");
+                return;
             } else {
-                rd = request.getRequestDispatcher("edit.jsp");
+                Account acc = dao.getAccountById(Integer.parseInt(id));
+                request.setAttribute("acc", acc);
+                request.getRequestDispatcher("edit.jsp").forward(request, response);
             }
-            rd.forward(request, response);
         }
-
     }
 
     /**
@@ -103,16 +101,18 @@ public class AccountEditController extends HttpServlet {
         String phoneNumber = request.getParameter("phoneNumber");
         String password = request.getParameter("password");
         String mess = "";
-        AccountDTO dto = new AccountDTO(Integer.parseInt(id), address, name, age, address, email, phoneNumber, password);
-        AccountException exp = new AccountException(dto);
         HttpSession session = request.getSession();
+
         if (session.getAttribute("acc") == null) {
             response.sendRedirect("login.jsp");
         } else {
+            Account oldAcc = dao.getAccountById(Integer.parseInt(id));
+            if (password == null || password.trim().isEmpty()) {
+                password = oldAcc.getPassword();
+            }
+            AccountDTO dto = new AccountDTO(Integer.parseInt(id), oldAcc.getAccount(), name, age, address, email, phoneNumber, password);
+            AccountException exp = new AccountException(dto);
             try {
-                if (password == "" || password == null) {
-                    password = dao.getAccountById(Integer.parseInt(id)).getPassword();
-                }
                 if (exp.isValid()) {
                     UpdateAccount acc = new UpdateAccount(Integer.parseInt(id), name, Integer.parseInt(age), address, email, phoneNumber, password);
                     dao.updateAccount(acc);

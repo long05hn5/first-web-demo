@@ -1,6 +1,5 @@
 package Utility;
 
-
 import DTO.AccountDTO;
 import Entity.Account;
 import java.util.ArrayList;
@@ -17,7 +16,7 @@ import java.util.List;
 public class Utility {
 
     public List<AccountDTO> mappingEntityDTO(List<Account> accounts) {
-        List<AccountDTO> dto = new ArrayList<AccountDTO>();
+        List<AccountDTO> dto = new ArrayList<>();
         for (Account acc : accounts) {
             int id = acc.getId();
             String account = acc.getAccount();
@@ -26,7 +25,13 @@ public class Utility {
             String address = acc.getAddress();
             String phoneNumber = acc.getPhoneNumber();
             String email = acc.getEmail();
-            AccountDTO accD = new AccountDTO(id, account, name, age, address, email, phoneNumber,"");
+            String role = "";
+            if (acc.getRole() != null) {
+                role = acc.getRole().getRoleName();
+            }
+            boolean status = acc.isStatus();
+
+            AccountDTO accD = new AccountDTO(id, account, name, age, address, email, phoneNumber, "", role, status);
             dto.add(accD);
         }
         return dto;

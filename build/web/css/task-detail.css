@@ -1,0 +1,220 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+.background{
+    display: flex;
+    border-radius: 15px;
+    min-height: 100vh;
+}
+.left-background{
+    width: 260px;
+    background-color: #f2f3ff;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+}
+.brand-page{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding-left: 4px;
+}
+.brand-icon img{
+    width: 18px;
+    height: 18px;
+    filter: brightness(0) invert(1);
+}
+.brand-icon {
+    width: 34px;
+    height: 34px;
+    background-color: #4f46e5;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.brand-text{
+    display: flex;
+    flex-direction: column;
+}
+.brand-text-first{
+    font-size: 16px;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1.2;
+}
+.brand-text-second{
+    font-size: 10px;
+    font-weight: 700;
+    color: #4f46e5;
+    letter-spacing: 0.5px;
+}
+
+.enterprise-title{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+.enterprise-icon img{
+    width: 16px;
+    height: 16px;
+}
+.enterprise-icon{
+    width: 30px;
+    height: 30px;
+    background-color: #eef2ff;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.enterprise-text{
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 7px;
+}
+.enterprise-text-first{
+    font-size: 12px;
+    font-weight: 600;
+    color: #1f2937;
+}
+.enterprise-text-second{
+    font-size: 11px;
+    color: #6b7280;
+
+}
+.menu-item{
+    display: block;
+    text-decoration: none;
+    color: #4b5563;
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 10px 14px;
+    border-radius: 8px;
+    transition: background-color 0.2s, color 0.2s;
+}
+.menu-item:hover {
+    background-color: #e5e7eb;
+    color: #111827;
+}
+.menu-item.active {
+    background-color: #4f46e5;
+    color: #ffffff;
+}
+.select-detail{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.select-detail a{
+    text-decoration: none;
+
+    font-size: 15px;
+}
+
+
+.select-detail-first{
+    padding: 5px 10px;
+    background-color: #3525cd;
+    border-radius: 10px;
+    margin-top: 5px;
+}
+
+.select-detail-second{
+    padding: 5px 10px;
+    background-color: #3525cd;
+    border-radius: 10px;
+    margin-top: 5px;
+}
+.select-detail-third{
+    padding: 5px 10px;
+    background-color: #3525cd;
+    border-radius: 10px;
+    margin-top: 5px;
+}
+.select-detail-four{
+    padding: 5px 10px;
+    background-color: #3525cd;
+    border-radius: 10px;
+    margin-top: 5px;
+}
+.user-profile{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 8px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    margin-top: auto;
+}
+.user-avatar img{
+    width: 32px;
+    height: 32px;
+}
+.user-avatar{
+    display: flex;
+    align-items: center;
+}
+.user-name{
+    font-size: 12px;
+    font-weight: 600;
+    color: #1f2937;
+
+}
+.user-info{
+    display: flex;
+    flex-direction: column;
+
+}
+.user-role{
+    font-size: 11px;
+    color: #3525cd;
+    background-color: #dfddfe;
+    border-radius: 16px;
+    padding: 2px 8px;
+    margin-top: 3px;
+    display: flex;
+
+    gap: 5px;
+}
+.user-role img{
+    width: 13px;
+    height: 13px;
+    margin: 0;
+    display: block;
+    margin-left: -7px;
+}
+.user-menu{
+    margin-left: auto;
+    padding-right: 4px;
+    cursor: pointer;
+}
+.menu-item{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #4b5563;
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 10px 14px;
+    border-radius: 8px;
+
+}
+.menu-item img{
+    width: 15px;
+    height: 15px;
+    margin-left: 3px;
+
+}
+.menu-item.active img {
+    filter: brightness(0) invert(1);
+}

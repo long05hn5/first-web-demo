@@ -1,0 +1,266 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+.header{
+    margin-bottom: 24px;
+}
+
+.background{
+    display: flex;
+    width: 100%;
+    height: 100vh;
+}
+.left-background{
+    width: 55%;
+    background: linear-gradient(135deg, #4f46e5, #2563eb);
+    padding: 40px 56px;
+
+}
+.right-background{
+    width: 45%;
+    background-color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.right-content {
+    width: 475px;
+}
+.form_row{
+    margin-bottom: 10px;
+
+}
+
+.form_label{
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.form_input{
+    width: 475px;
+    padding: 14px 16px;
+    text-align: left;
+    border-radius: 10px;
+    background-color: #e8f0fe;
+    border: 1.5px solid transparent;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+
+}
+.form_input:focus{
+   background-color: #ffffff;
+}
+.form_password{
+    display: flex;
+    justify-content: space-between;
+}
+.btn {
+    width: 475px;
+    padding: 13px 16px;
+    border: none;                  
+    border-radius: 12px;            
+    background-color: #3525cd;
+    color: #ffffff;
+    font-family: inherit;          
+    font-size: 14px;
+    font-weight: 600; 
+    letter-spacing: 0.2px;
+    text-align: center;
+    cursor: pointer;
+}
+.btn:hover{
+    background-color: #2b1eb0;
+}
+
+.header_box {
+    width: 100%;
+}
+.tag_header{
+    font-size: 11px;
+    font-weight: 700;
+    color: #3525cd;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+.title_login{
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+.title_welcome{
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+.role_selection{
+
+    font-size: 12px;
+
+}
+.role_work{
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    color: #374151;
+}
+.role_choosen {
+    display: flex;
+    background: #eef2ff;
+    padding: 4px;
+    border-radius: 10px;
+    width: 100%;
+    margin-top: 6px;
+}
+.remember_account{
+    font-size: 14px;
+    color: #475569;
+    margin-bottom: 5px;
+}
+.authority_announcement {
+    margin-top: 25px;
+    background-color: #f4f5ff;
+    padding: 12px 12px;
+    border-radius: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+.author_icon {
+    font-size: 16px;
+    line-height: 1.4;
+}
+.author_title {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #475569;
+    font-weight: 400;
+}
+.author_title_bold {
+    font-weight: 600;
+    font-weight: bold;
+}
+.title_bottom{
+    margin-top: 25px;
+color: #475569;
+    font-size: 13px;
+}
+.support{
+    margin-top: 5px;
+    
+    display: flex;
+    gap: 12px;
+    font-size: 13px;
+}
+.support_pointer{
+    transition: opacity 0.2s ease;
+    align-items: center;
+    cursor: pointer;
+    color: #475569;
+}
+.support_pointer:hover{
+    opacity: 0.8;
+    color: blue;
+}
+.brand-page{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.brand-icon{
+    width: 44px;
+    height: 44px;
+    background-color: #fff;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.brand-icon img{
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+.brand-text {
+    display: flex;
+    flex-direction: column;
+}
+.brand-title {
+    color: #fff;
+    font-weight: 700;
+    line-height: 1.2;
+    font-size: 16px;
+}
+.brand-sub{
+    color: #fff;
+    font-size: 12px;
+}
+.security-page{
+    margin-top: 24px;
+    display: inline-block;
+    background-color: rgba(255, 255, 255, 0.15);
+    padding: 6px 14px;
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 600;
+    font-size: 12px;
+}
+.title-page{
+    color: #fff;
+    margin-top: 20px;
+}
+.title-page-heading h1{
+    font-size: 32px;
+    line-height: 1.3;
+    max-width: 520px;
+}
+.title-page-desc{
+    margin-top: 14px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.85);
+    max-width: 500px;
+}
+.forget_password{
+    text-decoration: none; 
+    color: #3525cd;             
+    font-size: 13px;
+    font-weight: 600;
+}
+.form_password a:hover {
+    text-decoration: underline;
+}
+@media (max-width: 992px) {
+    .background {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .left-background {
+        width: 100%;
+        padding: 36px 24px;
+    }
+
+    .right-background {
+        width: 100%;
+        padding: 40px 24px;
+    }
+
+    .right-content{
+         width: 100%;
+        max-width: 475px;
+    }
+    .form_input{
+         width: 100%;
+        max-width: 475px;
+    }
+    .btn {
+        width: 100%;
+        max-width: 475px;
+    }
+}

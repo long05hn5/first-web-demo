@@ -4,7 +4,6 @@
  */
 package Entity;
 
-
 import java.sql.Timestamp;
 
 /**
@@ -15,7 +14,7 @@ public class Task {
 
     private int idTask;
     private String taskType;
-    private String priority;
+    private int priority;
     private String title;
     private String description;
     private float progress;
@@ -26,24 +25,103 @@ public class Task {
     private Timestamp updateAt;
     private int deleteBy;
     private Timestamp deleteAt;
-    private boolean status;
+    private int status;
     private Account accountCreatedBy;
     private Account accountAssinByUser;
     private Account accountDeleteBy;
     private Account accountUpdateBy;
+    private StatusTask statusName;
+    private NamePriority priorityName;
+    private int parentTaskID;
+    private int hierarchyLevel;
+    private Timestamp deadline;
+
+    public Timestamp getDeadline() {
+        return deadline;
+    }
+
+    public void setDeadline(Timestamp deadline) {
+        this.deadline = deadline;
+    }
+
+    public int getParentTaskID() {
+        return parentTaskID;
+    }
+
+    public void setParentTaskID(int parentTaskID) {
+        this.parentTaskID = parentTaskID;
+    }
+
+    public int getHierarchyLevel() {
+        return hierarchyLevel;
+    }
+
+    public void setHierarchyLevel(int hierarchyLevel) {
+        this.hierarchyLevel = hierarchyLevel;
+    }
+
+    public NamePriority getPriorityName() {
+        return priorityName;
+    }
+
+    public void setPriorityName(NamePriority priorityName) {
+        this.priorityName = priorityName;
+    }
 
     public Account getAccountUpdateBy() {
         return accountUpdateBy;
     }
 
+    public int getStatus() {
+        return status;
+    }
+
+    public void setStatus(int status) {
+        this.status = status;
+    }
+
+    public StatusTask getStatusName() {
+        return statusName;
+    }
+
+    public void setStatusName(StatusTask statusName) {
+        this.statusName = statusName;
+    }
+
     public void setAccountUpdateBy(Account accountUpdateBy) {
         this.accountUpdateBy = accountUpdateBy;
     }
-    
+
     public Task() {
     }
 
-    public Task(String taskType, String priority, String title, String description, float progress, int assignByUser, Timestamp createAt, int createBy, boolean status) {
+    public Task(int idTask, int priority, String title, String description, float progress, int assignByUser, int updateBy, int status, Timestamp deadline) {
+        this.idTask = idTask;
+        this.priority = priority;
+        this.title = title;
+        this.description = description;
+        this.progress = progress;
+        this.assignByUser = assignByUser;
+        this.updateBy = updateBy;
+        this.status = status;
+        this.deadline = deadline;
+    }
+
+   
+    
+
+    public Task(int idTask, String title, String description, int priority, int status, float progress, Timestamp deadline, int updateBy) {
+        this.idTask = idTask;
+        this.title = title;
+        this.description = description;
+        this.priority = priority;
+        this.status = status;
+        this.progress = progress;
+        this.deadline = deadline;
+        this.updateBy = updateBy;
+    }
+
+    public Task(String taskType, int priority, String title, String description, float progress, int assignByUser, Timestamp createAt, int createBy, int status) {
         this.taskType = taskType;
         this.priority = priority;
         this.title = title;
@@ -54,8 +132,6 @@ public class Task {
         this.createBy = createBy;
         this.status = status;
     }
-    
-    
 
     public Task(int idTask, float progress, int updateBy, Timestamp updateAt) {
         this.idTask = idTask;
@@ -64,7 +140,7 @@ public class Task {
         this.updateAt = updateAt;
     }
 
-    public Task(int idTask, String taskType, String priority, String title, String description, float progress, int assignByUser, Timestamp createAt, int createBy, int updateBy, Timestamp updateAt, int deleteBy, Timestamp deleteAt, boolean status) {
+    public Task(int idTask, String taskType, int priority, String title, String description, float progress, int assignByUser, Timestamp createAt, int createBy, int updateBy, Timestamp updateAt, int deleteBy, Timestamp deleteAt, int status) {
         this.idTask = idTask;
         this.taskType = taskType;
         this.priority = priority;
@@ -81,10 +157,7 @@ public class Task {
         this.status = status;
     }
 
-    
-
-    
-    public Task(int idTask, String taskType, String priority, String title, String description, float progress, int assignByUser, Timestamp createAt, int createBy, int updateBy, Timestamp updateAt, int deleteBy, Timestamp deleteAt) {
+    public Task(int idTask, String taskType, int priority, String title, String description, float progress, int assignByUser, Timestamp createAt, int createBy, int updateBy, Timestamp updateAt, int deleteBy, Timestamp deleteAt) {
         this.idTask = idTask;
         this.taskType = taskType;
         this.priority = priority;
@@ -99,10 +172,8 @@ public class Task {
         this.deleteBy = deleteBy;
         this.deleteAt = deleteAt;
     }
-    
-    
 
-    public Task(int idTask, String taskType, String priority, String title, String description, float progress, int assignByUser, Timestamp createAt, int createBy, int updateBy, Timestamp updateAt, int deleteBy, Timestamp deleteAt, Account accountCreatedBy, Account accountAssinByUser, Account accountDeleteBy, Account accountUpdateBy) {
+    public Task(int idTask, String taskType, int priority, String title, String description, float progress, int assignByUser, Timestamp createAt, int createBy, int updateBy, Timestamp updateAt, int deleteBy, Timestamp deleteAt, Account accountCreatedBy, Account accountAssinByUser, Account accountDeleteBy, Account accountUpdateBy) {
         this.idTask = idTask;
         this.taskType = taskType;
         this.priority = priority;
@@ -146,10 +217,6 @@ public class Task {
         this.deleteAt = deleteAt;
     }
 
-    
-    
-    
-
     public int getIdTask() {
         return idTask;
     }
@@ -166,11 +233,11 @@ public class Task {
         this.taskType = taskType;
     }
 
-    public String getPriority() {
+    public int getPriority() {
         return priority;
     }
 
-    public void setPriority(String priority) {
+    public void setPriority(int priority) {
         this.priority = priority;
     }
 
@@ -206,8 +273,6 @@ public class Task {
         this.assignByUser = assignByUser;
     }
 
-    
-
     public int getCreateBy() {
         return createBy;
     }
@@ -224,8 +289,6 @@ public class Task {
         this.updateBy = updateBy;
     }
 
-   
-
     public int getDeleteBy() {
         return deleteBy;
     }
@@ -233,8 +296,6 @@ public class Task {
     public void setDeleteBy(int deleteBy) {
         this.deleteBy = deleteBy;
     }
-
-   
 
     public Account getAccountCreatedBy() {
         return accountCreatedBy;
@@ -260,7 +321,4 @@ public class Task {
         this.accountDeleteBy = accountDeleteBy;
     }
 
-
-    
-    
 }

@@ -65,22 +65,7 @@ public class AccountController extends HttpServlet {
         } else {
             if (key != null && !key.isEmpty()) {
                 list = dao.searchByName(key);
-            } else if (search != null) {
-                list = dao.searchByQ1();
-            } else if (ageReduct != null) {
-                list = dao.getAccountByAgeReduce();
-            } else if (likeNguyen != null) {
-                list = dao.getAllAccountByNameLikeNguyen();
-            } else if (ageBetween != null) {
-                list = dao.getAccountWhichAgeBetween20and25();
-            } else if (findEmail != null) {
-                list = dao.getAccountByEmail();
-            } else if (count != null) {
-                list = dao.getAllAccount();
-                request.setAttribute("value", dao.countAccount());
-            } else if (avg != null) {
-                list = dao.getAllAccount();
-                request.setAttribute("value", dao.avgAgeAccount());
+
             } else {
                 list = dao.getAllAccount();
             }

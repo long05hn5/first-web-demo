@@ -65,29 +65,56 @@ public class TaskServlet extends HttpServlet {
         HttpSession session = request.getSession();
         Account acc = (Account) session.getAttribute("acc");
         TaskDAO dao = new TaskDAO();
-        List<Task> task = new ArrayList<>();
-
         if (acc == null) {
             response.sendRedirect("login.jsp");
-        } else {
-            task = dao.getAllTask(acc.getId());
+            return;
         }
+        List<Task> task = dao.searchTasks(key, acc.getId());
+        double finishPercent = dao.getFinishPercent(acc.getId());
+        int taskCompleThisWeek = dao.countTaskCompleThisWeek(acc.getId());
+        int dateNearDealine = dao.countDateNearDealine(acc.getId());
+        int inProgressTasks = dao.countInProgressTasksByUser(acc.getId());
+        int completeTask = dao.countTaskCompleteBeforeDeadline(acc.getId());
+        int needTask = dao.countTheseTaskWhichNeed(acc.getId());
+
+        int totalTasks = dao.countTotalTasks(acc.getId());
+        int completedTasks = dao.countCompletedTasks(acc.getId());
+        int myTasksCount = dao.countMyAssignedTasks(acc.getId());
+        int highPriorityCount = dao.countTheseTaskWhichNeed(acc.getId());
+        int pendingReviewCount = dao.countPendingReviewTasks(acc.getId());
+        double avgDays = dao.getAvgCompletionDays(acc.getId());
+        int todayTasksCount = dao.countTodayDeadlineTasks(acc.getId());
+
+       
+
         request.setAttribute("task", task);
-        request.getRequestDispatcher("editTask.jsp").forward(request, response);
+        request.setAttribute("key", key);
+        request.setAttribute("finishPercent", finishPercent);
+        request.setAttribute("taskCompleThisWeek", taskCompleThisWeek);
+        request.setAttribute("dateNearDealine", dateNearDealine);
+        request.setAttribute("inProgressTasks", inProgressTasks);
+        request.setAttribute("completeTask", completeTask);
+        request.setAttribute("needTask", needTask);
+        request.setAttribute("totalTasks", totalTasks);
+        request.setAttribute("completedTasks", completedTasks);
+        request.setAttribute("myTasksCount", myTasksCount);
+        request.setAttribute("highPriorityCount", highPriorityCount);
+        request.setAttribute("pendingReviewCount", pendingReviewCount);
+        request.setAttribute("avgDays", avgDays);
+        request.setAttribute("todayTasksCount", todayTasksCount);
+        request.getRequestDispatcher("task.jsp").forward(request, response);
     }
 
-
-
-/**
- * Handles the HTTP <code>POST</code> method.
- *
- * @param request servlet request
- * @param response servlet response
- * @throws ServletException if a servlet-specific error occurs
- * @throws IOException if an I/O error occurs
- */
-@Override
-protected void doPost(HttpServletRequest request, HttpServletResponse response)
+    /**
+     * Handles the HTTP <code>POST</code> method.
+     *
+     * @param request servlet request
+     * @param response servlet response
+     * @throws ServletException if a servlet-specific error occurs
+     * @throws IOException if an I/O error occurs
+     */
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         processRequest(request, response);
     }
@@ -98,7 +125,7 @@ protected void doPost(HttpServletRequest request, HttpServletResponse response)
      * @return a String containing servlet description
      */
     @Override
-public String getServletInfo() {
+    public String getServletInfo() {
         return "Short description";
     }// </editor-fold>
 

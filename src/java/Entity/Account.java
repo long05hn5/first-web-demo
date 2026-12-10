@@ -10,6 +10,9 @@ public class Account {
     private String email;
     private String phoneNumber;
     private String password;
+    private boolean status;
+    private int roleId;
+    private Role role;
 
     public Account() {
     }
@@ -23,7 +26,6 @@ public class Account {
         this.password = password;
     }
 
-    
     public Account(String account, String name, String password) {
         this.account = account;
         this.name = name;
@@ -58,7 +60,58 @@ public class Account {
         this.address = address;
         this.email = email;
         this.phoneNumber = phoneNumber;
-    }//default cua 1 class
+    }
+
+    public Account(int id, String account, String name, int age, String address, String email, String phoneNumber, String password, Role role, boolean status) {
+        this.id = id;
+        this.account = account;
+        this.name = name;
+        this.age = age;
+        this.address = address;
+        this.email = email;
+        this.phoneNumber = phoneNumber;
+        this.password = password;
+        this.role = role;
+        this.status = status;
+    }
+
+    public Account(int id, String account, String name, int age, String address, String email, String phoneNumber, String password, int roleId, Role role, boolean status) {
+        this.id = id;
+        this.account = account;
+        this.name = name;
+        this.age = age;
+        this.address = address;
+        this.email = email;
+        this.phoneNumber = phoneNumber;
+        this.password = password;
+        this.roleId = roleId;
+        this.role = role;
+        this.status = status;
+    }
+
+    public int getRoleId() {
+        return roleId;
+    }
+
+    public void setRoleId(int roleId) {
+        this.roleId = roleId;
+    }
+
+    public Role getRole() {
+        return role;
+    }
+
+    public void setRole(Role role) {
+        this.role = role;
+    }
+
+    public boolean isStatus() {
+        return status;
+    }
+
+    public void setStatus(boolean status) {
+        this.status = status;
+    }
 
     public String getPhoneNumber() {
         return phoneNumber;
@@ -123,11 +176,5 @@ public class Account {
     public void setEmail(String email) {
         this.email = email;
     }
-
-    @Override
-    public String toString() {
-        return "Account{" + "id=" + id + ", account=" + account + ", name=" + name + ", age=" + age + ", address=" + address + ", email=" + email + ", password=" + password + '}';
-    }
-    
 
 }
