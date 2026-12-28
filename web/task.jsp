@@ -41,7 +41,7 @@
                 <div class="select-detail">
                     <a href="#" class="menu-item active"><img src="${pageContext.request.contextPath}/images/data.png" alt="Logo"> Bảng công việc</a>
                     <a href="#" class="menu-item"><img src="${pageContext.request.contextPath}/images/wirte.png" alt="Logo">  Chi tiết công việc</a>
-                    <a href="#" class="menu-item"><img src="images/user-cog.svg" alt="icon"> Quản lý tài khoản</a>
+                    <a href="accountmanager" class="menu-item"><img src="images/user-cog.svg" alt="icon"> Quản lý tài khoản</a>
                     <a href="#" class="menu-item"><img src="images/settings.svg" alt="icon">️ Cài đặt</a>
                 </div>
 
@@ -51,7 +51,7 @@
                     </div>
                     <div class="user-info">
                         <p class="user-name">${sessionScope.acc.name}</p>
-                        <p class="user-role"><img src="images/security.svg" alt="icon">${sessionScope.acc.role}</p>
+                        <p class="user-role"><img src="images/security.svg" alt="icon">${sessionScope.acc.role.roleName}</p>
                     </div>
                     <div class="user-menu">
                         <span>⋮</span>

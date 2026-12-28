@@ -4,6 +4,7 @@
  */
 package Controller;
 
+import DAO.RoleDAO;
 import DAO.TaskDAO;
 import Entity.Account;
 import Entity.Task;
@@ -15,6 +16,7 @@ import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 /**
  *
@@ -64,10 +66,21 @@ public class CreateTaskServlet extends HttpServlet {
         Account acc = (Account) session.getAttribute("acc");
         if (acc == null) {
             response.sendRedirect("login.jsp");
-        } else {
-
-            request.getRequestDispatcher("createTask.jsp").forward(request, response);
+            return;
         }
+
+        RoleDAO rdao = new RoleDAO();
+        boolean canCreateTask = rdao.canCreate(acc.getRole().getRoleName(), "Task");
+        if (!canCreateTask) {
+            response.sendRedirect("task");
+            return;
+        }
+
+        TaskDAO dao = new TaskDAO();
+        request.setAttribute("canCreateTask", canCreateTask);
+        request.setAttribute("listStatus", dao.getAllStatus());
+        request.setAttribute("listAccount", dao.getAllAccounts());
+        request.getRequestDispatcher("createTask.jsp").forward(request, response);
 
     }
 
@@ -86,19 +99,48 @@ public class CreateTaskServlet extends HttpServlet {
         Account acc = (Account) session.getAttribute("acc");
         if (acc == null) {
             response.sendRedirect("login.jsp");
-        } else {
-            Timestamp date = new Timestamp(System.currentTimeMillis());
-            String taskType = request.getParameter("taskType");
-            String priority = request.getParameter("priority");
-            String title = request.getParameter("title");
-            String description = request.getParameter("description");
-
-            TaskDAO dao = new TaskDAO();
-            Task task = new Task(taskType, Integer.parseInt(priority), title, description, 0, acc.getId(), date, acc.getId(), 1);
-            dao.createTask(task);
-
-            response.sendRedirect("task");
+            return;
         }
+
+        RoleDAO rdao = new RoleDAO();
+        if (!rdao.canCreate(acc.getRole().getRoleName(), "Task")) {
+            response.sendRedirect("task");
+            return;
+        }
+
+        Timestamp date = new Timestamp(System.currentTimeMillis());
+        String taskType = request.getParameter("taskType");
+        if (taskType == null || taskType.trim().isEmpty()) {
+            taskType = "Task";
+        }
+        String deadlineParam = request.getParameter("deadline");
+        Timestamp deadline = null;
+        if (deadlineParam != null && !deadlineParam.trim().isEmpty()) {
+            deadline = Timestamp.valueOf(LocalDateTime.parse(deadlineParam));
+        }
+        String priority = request.getParameter("priority");
+        String title = request.getParameter("title");
+        String description = request.getParameter("description");
+
+        String actionType = request.getParameter("actionType");
+        String statusParam = request.getParameter("status");
+        int status = 1;
+        if (!"draft".equals(actionType) && statusParam != null && !statusParam.trim().isEmpty()) {
+            status = Integer.parseInt(statusParam);
+        }
+
+        String assignParam = request.getParameter("assignId");
+        int assignId = acc.getId();
+        if (assignParam != null && !assignParam.trim().isEmpty()) {
+            assignId = Integer.parseInt(assignParam.trim());
+        }
+
+        TaskDAO dao = new TaskDAO();
+        Task task = new Task(taskType, Integer.parseInt(priority), title, description, 0, assignId, date, acc.getId(), status);
+        task.setDeadline(deadline);
+        boolean created = dao.createTask(task);
+
+        response.sendRedirect("task");
     }
 
     /**

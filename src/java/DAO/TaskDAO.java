@@ -271,7 +271,7 @@ public class TaskDAO extends DBContext {
             st.setTimestamp(6, tasks.getDeadline());
             st.setInt(7, tasks.getUpdateBy());
             st.setInt(8, tasks.getAssignByUser());
-            st.setInt(9, tasks.getIdTask());           
+            st.setInt(9, tasks.getIdTask());
             return st.executeUpdate() > 0;
         } catch (Exception e) {
             System.out.println("updateTask(): " + e.getMessage());
@@ -279,11 +279,11 @@ public class TaskDAO extends DBContext {
         return false;
     }
 
-    public boolean deleteTask(int id, int deleteId) {
+    public boolean deleteTask(int id, int deleteAccountId) {
         String sql = "UPDATE Task SET isDeleted = 1, DeletedBy = ?, DeleteAt = GETDATE() WHERE ID = ? AND isDeleted = 0";
         try {
             PreparedStatement st = connection.prepareStatement(sql);
-            st.setInt(1, deleteId);
+            st.setInt(1, deleteAccountId);
             st.setInt(2, id);
             return st.executeUpdate() > 0;
         } catch (Exception e) {
@@ -549,8 +549,8 @@ public class TaskDAO extends DBContext {
     public boolean createTask(Task tasks) {
         Timestamp date = new Timestamp(System.currentTimeMillis());
         String sql = """
-                     INSERT INTO Task (TaskType, Priority, Title, Description, Progress, AssignByUser, CreateAt, CreatedBy, Status, isDeleted)
-                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, 0)
+                     insert into Task (TaskType, Priority, Title, Description, Progress, AssignByUser, CreateAt, CreatedBy, Status, isDeleted, deadline)
+                     values (?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?)
                      """;
         try {
             PreparedStatement st = connection.prepareStatement(sql);
@@ -562,6 +562,8 @@ public class TaskDAO extends DBContext {
             st.setInt(6, tasks.getAssignByUser());
             st.setTimestamp(7, date);
             st.setInt(8, tasks.getCreateBy());
+            st.setInt(9, tasks.getStatus());
+            st.setTimestamp(10, tasks.getDeadline());
             return st.executeUpdate() > 0;
         } catch (Exception e) {
             System.out.println("createTask(): " + e.getMessage());

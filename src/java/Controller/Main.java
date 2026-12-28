@@ -1,16 +1,12 @@
 package Controller;
 
-import DAO.AccountDAO;
-import DAO.TaskDAO;
-import Entity.Task;
-import java.sql.Timestamp;
-import java.time.DayOfWeek;
-import java.time.LocalDate;
+import DAO.RoleDAO;
 
 public class Main {
 
     public static void main(String[] args) {
-     TaskDAO dao = new TaskDAO();
+     RoleDAO dao  = new RoleDAO();
+        System.out.println(dao.updateResourceRole(2, "create", true));
   
 
     }

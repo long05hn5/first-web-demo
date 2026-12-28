@@ -4,6 +4,7 @@
  */
 package Controller;
 
+import DAO.RoleDAO;
 import DAO.TaskDAO;
 import Entity.Account;
 import jakarta.servlet.ServletException;
@@ -65,11 +66,16 @@ public class DeleteTaskServlet extends HttpServlet {
             return;
         }
 
-        int id = Integer.parseInt(request.getParameter("id"));
         String parentId = request.getParameter("parentId");
 
-        TaskDAO dao = new TaskDAO();
-        dao.deleteTask(id, acc.getId());
+        RoleDAO rDao = new RoleDAO();
+        if (rDao.canDelete(acc.getRole().getRoleName(), "Task")) {
+            int id = Integer.parseInt(request.getParameter("id"));
+            TaskDAO dao = new TaskDAO();
+            dao.deleteTask(id, acc.getId());
+        } else {
+            System.out.println("Khong xoa duoc");
+        }
 
         if (parentId != null && !parentId.isEmpty()) {
             response.sendRedirect("taskedit?id=" + parentId);

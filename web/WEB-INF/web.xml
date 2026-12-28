@@ -28,6 +28,10 @@
         <servlet-name>DeleteTaskServlet</servlet-name>
         <servlet-class>Controller.DeleteTaskServlet</servlet-class>
     </servlet>
+    <servlet>
+        <servlet-name>AccountManagerServlet</servlet-name>
+        <servlet-class>Controller.AccountManagerServlet</servlet-class>
+    </servlet>
     <servlet-mapping>
         <servlet-name>HelloWorldServlet</servlet-name>
         <url-pattern>/HelloWorldServlet</url-pattern>
@@ -55,5 +59,9 @@
     <servlet-mapping>
         <servlet-name>DeleteTaskServlet</servlet-name>
         <url-pattern>/deleteTask</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>AccountManagerServlet</servlet-name>
+        <url-pattern>/accountmanager</url-pattern>
     </servlet-mapping>
 </web-app>

@@ -35,6 +35,17 @@ public class Task {
     private int parentTaskID;
     private int hierarchyLevel;
     private Timestamp deadline;
+    private boolean isDeleted;
+
+    public boolean isIsDeleted() {
+        return isDeleted;
+    }
+
+    public void setIsDeleted(boolean isDeleted) {
+        this.isDeleted = isDeleted;
+    }
+    
+    
 
     public Timestamp getDeadline() {
         return deadline;

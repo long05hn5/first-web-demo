@@ -4,7 +4,7 @@
  */
 package Controller;
 
-import DAO.AccountDAO;
+import DAO.RoleDAO;
 import DAO.TaskDAO;
 import Entity.Account;
 import Entity.Task;
@@ -66,16 +66,34 @@ public class TaskEditController extends HttpServlet {
         if (acc == null) {
             response.sendRedirect("login.jsp");
         } else {
+            RoleDAO rdao = new RoleDAO();
+            boolean canDeleteTask = rdao.canDelete(acc.getRole().getRoleName(), "Task");
+            boolean canUpdateTask = rdao.canUpdate(acc.getRole().getRoleName(), "Task");
+            boolean canReadTask = rdao.canRead(acc.getRole().getRoleName(), "Task");
+
+            if (!canReadTask && !canUpdateTask) {
+                response.sendRedirect("task");
+                return;
+            }
+
             String id = request.getParameter("id");
+            if (id == null || id.trim().isEmpty()) {
+                response.sendRedirect("task");
+                return;
+            }
+
+            int taskId = Integer.parseInt(id);
+
             TaskDAO dao = new TaskDAO();
-            Task task = dao.getTaskById(Integer.parseInt(id));
+            Task task = dao.getTaskById(taskId);
 
             if (task == null) {
                 response.sendRedirect("task");
                 return;
             }
-            
-            AccountDAO accDao = new AccountDAO();
+            request.setAttribute("canDeleteTask", canDeleteTask);
+            request.setAttribute("canUpdateTask", canUpdateTask);
+            request.setAttribute("canReadTask", canReadTask);
             request.setAttribute("task", task);
             request.setAttribute("subtasks", dao.getSubtasksByParentId(Integer.parseInt(id)));
             request.setAttribute("listStatus", dao.getAllStatus());
@@ -98,6 +116,11 @@ public class TaskEditController extends HttpServlet {
         Account acc = (Account) request.getSession().getAttribute("acc");
         if (acc == null) {
             response.sendRedirect("login.jsp");
+            return;
+        }
+        RoleDAO rdao = new RoleDAO();
+        if (!rdao.canUpdate(acc.getRole().getRoleName(), "Task")) {
+            response.sendRedirect("task");
             return;
         }
 

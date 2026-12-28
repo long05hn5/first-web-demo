@@ -1,5 +1,8 @@
 
+import DAO.AccountDAO;
+import DAO.RoleDAO;
 import DAO.TaskDAO;
+import Entity.Account;
 import Entity.Task;
 import java.security.Timestamp;
 
@@ -15,7 +18,9 @@ import java.security.Timestamp;
 public class Main {
 
     public static void main(String[] args) {
-        TaskDAO dao = new TaskDAO();
+        RoleDAO dao = new RoleDAO();
+        TaskDAO daoa = new TaskDAO();
+        System.out.println(daoa.deleteTask(10, 0));
     }
 
 }

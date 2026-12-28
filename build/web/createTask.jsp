@@ -33,9 +33,9 @@
                 </div>
 
                 <div class="select-detail">
-                    <a href="task" class="menu-item active"><img src="${pageContext.request.contextPath}/images/data.png" alt="Logo"> Bảng công việc</a>
-                    <a href="#" class="menu-item"><img src="${pageContext.request.contextPath}/images/wirte.png" alt="Logo"> Chi tiết công việc</a>
-                    <a href="#" class="menu-item"><img src="${pageContext.request.contextPath}/images/user-cog.svg" alt="icon"> Quản lý tài khoản</a>
+                    <a href="task" class="menu-item"><img src="${pageContext.request.contextPath}/images/data.png" alt="Logo"> Bảng công việc</a>
+                    <a href="#" class="menu-item active"><img src="${pageContext.request.contextPath}/images/wirte.png" alt="Logo"> Chi tiết công việc</a>
+                    <a href="accountmanager" class="menu-item"><img src="${pageContext.request.contextPath}/images/user-cog.svg" alt="icon"> Quản lý tài khoản</a>
                     <a href="#" class="menu-item"><img src="${pageContext.request.contextPath}/images/settings.svg" alt="icon"> Cài đặt</a>
                 </div>
 
@@ -91,9 +91,16 @@
 
                         <div class="title-button">
                             <a href="task" class="btn-cancel">Hủy bỏ</a>
-                            <button class="btn-save" type="submit" name="actionType" value="draft">Lưu nháp</button>
-                            <button class="btn-submit" type="submit" name="actionType" value="publish">▷ Lưu & Giao việc</button>
+                            <c:if test="${(empty task and canCreateTask) or (not empty task and canUpdateTask)}">
+                                <button class="btn-save" type="submit" name="actionType" value="draft">Lưu nháp</button>
+                                <button class="btn-submit" type="submit" name="actionType" value="publish">▷ Lưu & Giao việc</button>
+                            </c:if>
+                            <c:if test="${not empty task and canDeleteTask}">
+                                <a href="deleteTask?id=${task.idTask}" class="btn-delete"
+                                   onclick="return confirm('Bạn có muốn xóa công việc này?')">Xóa</a>
+                            </c:if>
                         </div>
+
                     </div>
 
 
@@ -122,14 +129,17 @@
                                 <div class="subtask-list">
                                     <c:forEach var="sub" items="${subtasks}">
                                         <div class="subtask-row ${sub.status == 3 ? 'done' : ''}">
-                                            
+
                                             <input type="hidden" name="subId" value="${sub.idTask}">
                                             <input type="checkbox" name="${sub.idTask}" value="3" ${sub.status == 3 ? 'checked' : ''}>
                                             <input type="hidden" name="${sub.idTask}" value="1">
                                             <p>${sub.title}</p>
-                                            <a href="deleteTask?id=${sub.idTask}&parentId=${task.idTask}" class="btn-delete-sub">X</a>
+                                            <c:if test="${canDeleteTask}">
+                                                <a href="deleteTask?id=${sub.idTask}&parentId=${task.idTask}" class="btn-delete-sub"
+                                                   onclick="return confirm('Bạn có muốn xóa công việc con này?')">X</a>
+                                            </c:if>
                                         </div>
-                                        
+
                                     </c:forEach>
                                 </div>
 

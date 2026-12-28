@@ -74,17 +74,19 @@ public class LoginServlet extends HttpServlet {
             Account acc = dao.loginClothingShop(account, password);
             try {
                 if (acc != null) {
+                    dao.updateLastLogin(acc.getId());
+                    acc.setLastLogin(new java.sql.Timestamp(System.currentTimeMillis()));
                     result = "Hello" + acc.getName();
 //                request.setAttribute("userName", acc.getAccount());
                     session.setAttribute("acc", acc);
-                    rd = request.getRequestDispatcher("account");
+                    response.sendRedirect("accountmanager");
                 } else {
                     result = "failed";
                     rd = request.getRequestDispatcher("login.jsp");
+                    rd.forward(request, response);
                 }
-                System.out.println("siu");
                 request.setAttribute("result", result);
-                rd.forward(request, response);
+
             } catch (ServletException | IOException e) {
                 System.out.println("loginServlet" + e.getMessage());
             }

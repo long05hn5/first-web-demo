@@ -11,6 +11,7 @@ import DTO.UpdateAccount;
 import Entity.Account;
 import Entity.Role;
 import Entity.Task;
+import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -146,6 +147,175 @@ public class AccountDAO extends DBContext {
             System.out.println("deleteAccount" + e.getMessage());
             return false;
         }
+    }
+
+    public int countAvgMember() {
+        String sql = """
+                     SELECT COUNT(*) AS 'Tổng số thành viên' FROM Account WHERE isDeleted = 0
+                     """;
+        try {
+            PreparedStatement st = connection.prepareStatement(sql);
+            ResultSet rs = st.executeQuery();
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        } catch (Exception e) {
+            System.out.println("countMember()" + e.getMessage());
+        }
+        return 0;
+    }
+
+    public int countAdmin() {
+        String sql = """
+                     SELECT COUNT(*) AS 'Quản trị viên - Admin' FROM Account WHERE RoleId = 1 AND isDeleted = 0;
+                     """;
+        try {
+            PreparedStatement st = connection.prepareStatement(sql);
+            ResultSet rs = st.executeQuery();
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        } catch (Exception e) {
+            System.out.println("countAdmin()" + e.getMessage());
+        }
+        return 0;
+    }
+
+    public boolean checkLastLoginMember(int id) {
+        String sql = """
+                     Update Acocunt set LastLogin = GETDATE() WHERE ID = ?
+                     """;
+        try {
+            PreparedStatement st = connection.prepareStatement(sql);
+            st.setInt(1, id);
+            return st.executeUpdate() > 0;
+        } catch (Exception e) {
+            System.out.println("checkLastLoginMember()" + e.getMessage());
+        }
+        return false;
+    }
+
+    public List<Account> getAlAccountManage() {
+        List<Account> list = new ArrayList<>();
+        String sql = """
+                     select a.Name, r.RoleName, a.Status, count(t.AssignByUser) as 'Task đang phụ trách', a.LastLogin from Account a 
+                     join Role r on a.RoleID = r.ID
+                     left join Task t on a.ID = t.AssignByUser
+                     group by a.Name, r.RoleName, a.Status, r.ID,t.AssignByUser, a.LastLogin
+                     order by r.ID asc, count(t.AssignByUser) desc
+                     """;
+        try {
+            PreparedStatement st = connection.prepareStatement(sql);
+            ResultSet rs = st.executeQuery();
+            while (rs.next()) {
+                Account acc = new Account();
+                acc.setName(rs.getString(1));
+                acc.setRole(new Role(0, rs.getString("RoleName")));
+                acc.setStatus(rs.getBoolean(3));
+                acc.setTaskCount(rs.getInt(4));
+                acc.setLastLogin(rs.getTimestamp(5));
+                list.add(acc);
+            }
+
+        } catch (Exception e) {
+            System.out.println("getAlAccountManage()" + e.getMessage());
+        }
+        return list;
+    }
+
+    public int countMember() {
+        String sql = """
+                     SELECT COUNT(*) AS 'Thành viên - Member' FROM Account WHERE RoleId = 2 AND isDeleted = 0;
+                     """;
+        try {
+            PreparedStatement st = connection.prepareStatement(sql);
+            ResultSet rs = st.executeQuery();
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        } catch (Exception e) {
+            System.out.println("countMember()" + e.getMessage());
+        }
+        return 0;
+    }
+
+    public int countPendingAccount() {
+        String sql = """
+                     SELECT COUNT(*) FROM Account WHERE Status = 0 AND isDeleted = 0;
+                     """;
+        try {
+            PreparedStatement st = connection.prepareStatement(sql);
+            ResultSet rs = st.executeQuery();
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        } catch (Exception e) {
+            System.out.println("countPendingAccount()" + e.getMessage());
+        }
+        return 0;
+    }
+
+    public void updateLastLogin(int accountId) {
+        String sql = "UPDATE Account SET LastLogin = GETDATE() WHERE Id = ?";
+        try {
+            PreparedStatement ps = connection.prepareStatement(sql);
+            ps.setInt(1, accountId);
+            ps.executeUpdate();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public List<Account> searchAccountManage(String keyword) {
+        List<Account> list = new ArrayList<>();
+        String sql = """
+                     select a.ID, a.Name, a.Email, r.RoleName, a.Status, count(t.AssignByUser) as TaskCount, a.LastLogin
+                     from Account a
+                     join Role r on a.RoleID = r.ID
+                     left join Task t on a.ID = t.AssignByUser
+                     where a.Name like ? or a.Email like ?
+                     group by a.ID, a.Name, a.Email, r.RoleName, a.Status, r.ID, t.AssignByUser, a.LastLogin
+                     order by r.ID asc, count(t.AssignByUser) desc
+                     """;
+        try {
+            PreparedStatement st = connection.prepareStatement(sql);
+            String key = "%" + keyword + "%";
+            st.setString(1, key);
+            st.setString(2, key);
+            ResultSet rs = st.executeQuery();
+            while (rs.next()) {
+                Account acc = new Account();
+                acc.setId(rs.getInt("ID"));
+                acc.setName(rs.getString("Name"));
+                acc.setEmail(rs.getString("Email"));
+                acc.setRole(new Role(0, rs.getString("RoleName")));
+                acc.setStatus(rs.getBoolean("Status"));
+                acc.setTaskCount(rs.getInt("TaskCount"));
+                acc.setLastLogin(rs.getTimestamp("LastLogin"));
+                list.add(acc);
+            }
+        } catch (Exception e) {
+            System.out.println("searchAccountManage() " + e.getMessage());
+        }
+        return list;
+    }
+
+    public int countActiveThisWeek() {
+        String sql = """
+                     SELECT COUNT(*) FROM Account
+                     WHERE isDeleted = 0
+                     AND LastLogin >= DATEADD(DAY, -7, GETDATE())
+                     """;
+        try {
+            PreparedStatement st = connection.prepareStatement(sql);
+            ResultSet rs = st.executeQuery();
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        } catch (Exception e) {
+            System.out.println("countActiveThisWeek() " + e.getMessage());
+        }
+        return 0;
     }
 
 }

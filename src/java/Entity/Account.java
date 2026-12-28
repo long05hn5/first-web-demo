@@ -1,5 +1,9 @@
 package Entity;
 
+import java.sql.Timestamp;
+
+
+
 public class Account {
 
     private int id;
@@ -13,6 +17,36 @@ public class Account {
     private boolean status;
     private int roleId;
     private Role role;
+    private Timestamp lastLogin;
+    private int taskCount;
+
+    public Account(String name, boolean status, Role role, Timestamp lastLogin, int taskCount) {
+        this.name = name;
+        this.status = status;
+        this.role = role;
+        this.lastLogin = lastLogin;
+        this.taskCount = taskCount;
+    }
+
+    
+    public int getTaskCount() {
+        return taskCount;
+    }
+
+    public void setTaskCount(int taskCount) {
+        this.taskCount = taskCount;
+    }
+    
+
+    public Timestamp getLastLogin() {
+        return lastLogin;
+    }
+
+    public void setLastLogin(Timestamp lastLogin) {
+        this.lastLogin = lastLogin;
+    }
+    
+    
 
     public Account() {
     }
@@ -175,6 +209,11 @@ public class Account {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    @Override
+    public String toString() {
+        return "Account{" + "account=" + name + ", name=" + name + ", status=" + status + ", role=" + role + ", lastLogin=" + lastLogin + ", taskCount=" + taskCount + '}';
     }
 
 }
